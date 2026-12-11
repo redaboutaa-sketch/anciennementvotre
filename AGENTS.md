@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep request validation in `src/lib/dossiers.ts` shared by the form and server, so both enforce the same business rules.
+- Public submissions use a validated FormData server function; only the server can insert dossiers or upload private photos.
+- Authorize team access through protected `user_roles` and RLS, never client state or editable profile metadata.
+- Use a unique submission key and deterministic photo paths for retry-safe submissions; status changes are recorded by a database trigger.
+- Keep contact and legal owner settings in deployment documentation until the business confirms them.
