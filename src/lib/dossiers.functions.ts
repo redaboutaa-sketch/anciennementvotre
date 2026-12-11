@@ -2,7 +2,7 @@ import { createServerFn } from '@tanstack/react-start';
 import { setResponseHeader } from '@tanstack/react-start/server';
 import { z } from 'zod';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
-import { requestSchema, validatePhotos, statuses } from './dossiers';
+import { requestSchema, validatePhotos, statuses, kinds } from './dossiers';
 export const submitRequest = createServerFn({method:'POST'}).inputValidator((value: FormData) => {
  if(!(value instanceof FormData)) throw new Error('Formulaire invalide.');
  const payload = requestSchema.parse(JSON.parse(String(value.get('payload'))));
@@ -29,7 +29,7 @@ export const submitRequest = createServerFn({method:'POST'}).inputValidator((val
    paths.push(path);
  }
  const p=data.payload;
- const {data:row,error}=await supabaseAdmin.from('requests').insert({submission_key:p.key,kind:p.kind,name:p.name,town:p.town,phone:p.phone,email:p.email,details:p.details,photo_paths:paths}).select('reference').single();
+ const {data:row,error}=await supabaseAdmin.from('requests').insert({submission_key:p.key,kind:p.kind,reply_preference:p.reply,name:p.name,town:p.town,phone:p.phone,email:p.email,details:p.details,photo_paths:paths}).select('reference').single();
  if(error) {
    const {data:retry}=await supabaseAdmin.from('requests').select('reference').eq('submission_key',p.key).maybeSingle();
    if(retry) return {reference:retry.reference};
@@ -41,8 +41,8 @@ export const getTeamData = createServerFn({method:'GET'}).middleware([requireSup
  setResponseHeader('Cache-Control','no-store');
  const {data:allowed}=await context.supabase.rpc('has_role',{_user_id:context.userId,_role:'team'});
  if(!allowed) throw new Error('Ce compte n’est pas autorisé à accéder aux dossiers.');
- let query=context.supabase.from('requests').select('id,reference,created_at,kind,name,town,status').order('created_at',{ascending:false}).limit(200);
- if(data.kind && ['objet','lot','debarras'].includes(data.kind)) query=query.eq('kind',data.kind);
+ let query=context.supabase.from('requests').select('id,reference,created_at,kind,name,town,status,reply_preference').order('created_at',{ascending:false}).limit(200);
+ if(data.kind && Object.keys(kinds).includes(data.kind)) query=query.eq('kind',data.kind);
  if(data.status && statuses.some(s=>s===data.status)) query=query.eq('status',data.status);
  if(data.q) {const safe=data.q.replace(/[^\p{L}\p{N}\s-]/gu,''); if(safe) query=query.or(`reference.ilike.%${safe}%,name.ilike.%${safe}%,town.ilike.%${safe}%`);}
  const {data:rows,error}=await query;

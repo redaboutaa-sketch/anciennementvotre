@@ -59,6 +59,7 @@ export type Database = {
           phone: string
           photo_paths: string[]
           reference: string
+          reply_preference: string
           status: string
           submission_key: string
           town: string
@@ -75,6 +76,7 @@ export type Database = {
           phone?: string
           photo_paths?: string[]
           reference?: string
+          reply_preference?: string
           status?: string
           submission_key: string
           town: string
@@ -90,6 +92,7 @@ export type Database = {
           phone?: string
           photo_paths?: string[]
           reference?: string
+          reply_preference?: string
           status?: string
           submission_key?: string
           town?: string

@@ -10,8 +10,12 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BrocanteVintageRouteImport } from './routes/brocante-vintage'
 import { Route as ConfidentialiteRouteImport } from './routes/confidentialite'
+import { Route as DebarrasSuccessionRouteImport } from './routes/debarras-succession'
 import { Route as EquipeRouteImport } from './routes/equipe'
+import { Route as EstimationGratuiteRouteImport } from './routes/estimation-gratuite'
+import { Route as RachatAntiquitesRouteImport } from './routes/rachat-antiquites'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 
 const IndexRoute = IndexRouteImport.update({
@@ -19,14 +23,34 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BrocanteVintageRoute = BrocanteVintageRouteImport.update({
+  id: '/brocante-vintage',
+  path: '/brocante-vintage',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ConfidentialiteRoute = ConfidentialiteRouteImport.update({
   id: '/confidentialite',
   path: '/confidentialite',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DebarrasSuccessionRoute = DebarrasSuccessionRouteImport.update({
+  id: '/debarras-succession',
+  path: '/debarras-succession',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EquipeRoute = EquipeRouteImport.update({
   id: '/equipe',
   path: '/equipe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EstimationGratuiteRoute = EstimationGratuiteRouteImport.update({
+  id: '/estimation-gratuite',
+  path: '/estimation-gratuite',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RachatAntiquitesRoute = RachatAntiquitesRouteImport.update({
+  id: '/rachat-antiquites',
+  path: '/rachat-antiquites',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -37,35 +61,76 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/brocante-vintage': typeof BrocanteVintageRoute
   '/confidentialite': typeof ConfidentialiteRoute
+  '/debarras-succession': typeof DebarrasSuccessionRoute
   '/equipe': typeof EquipeRoute
+  '/estimation-gratuite': typeof EstimationGratuiteRoute
+  '/rachat-antiquites': typeof RachatAntiquitesRoute
   '/reset-password': typeof ResetPasswordRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/brocante-vintage': typeof BrocanteVintageRoute
   '/confidentialite': typeof ConfidentialiteRoute
+  '/debarras-succession': typeof DebarrasSuccessionRoute
   '/equipe': typeof EquipeRoute
+  '/estimation-gratuite': typeof EstimationGratuiteRoute
+  '/rachat-antiquites': typeof RachatAntiquitesRoute
   '/reset-password': typeof ResetPasswordRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/brocante-vintage': typeof BrocanteVintageRoute
   '/confidentialite': typeof ConfidentialiteRoute
+  '/debarras-succession': typeof DebarrasSuccessionRoute
   '/equipe': typeof EquipeRoute
+  '/estimation-gratuite': typeof EstimationGratuiteRoute
+  '/rachat-antiquites': typeof RachatAntiquitesRoute
   '/reset-password': typeof ResetPasswordRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/confidentialite' | '/equipe' | '/reset-password'
+  fullPaths:
+    | '/'
+    | '/brocante-vintage'
+    | '/confidentialite'
+    | '/debarras-succession'
+    | '/equipe'
+    | '/estimation-gratuite'
+    | '/rachat-antiquites'
+    | '/reset-password'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/confidentialite' | '/equipe' | '/reset-password'
-  id: '__root__' | '/' | '/confidentialite' | '/equipe' | '/reset-password'
+  to:
+    | '/'
+    | '/brocante-vintage'
+    | '/confidentialite'
+    | '/debarras-succession'
+    | '/equipe'
+    | '/estimation-gratuite'
+    | '/rachat-antiquites'
+    | '/reset-password'
+  id:
+    | '__root__'
+    | '/'
+    | '/brocante-vintage'
+    | '/confidentialite'
+    | '/debarras-succession'
+    | '/equipe'
+    | '/estimation-gratuite'
+    | '/rachat-antiquites'
+    | '/reset-password'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BrocanteVintageRoute: typeof BrocanteVintageRoute
   ConfidentialiteRoute: typeof ConfidentialiteRoute
+  DebarrasSuccessionRoute: typeof DebarrasSuccessionRoute
   EquipeRoute: typeof EquipeRoute
+  EstimationGratuiteRoute: typeof EstimationGratuiteRoute
+  RachatAntiquitesRoute: typeof RachatAntiquitesRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
 }
 
@@ -78,6 +143,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/brocante-vintage': {
+      id: '/brocante-vintage'
+      path: '/brocante-vintage'
+      fullPath: '/brocante-vintage'
+      preLoaderRoute: typeof BrocanteVintageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/confidentialite': {
       id: '/confidentialite'
       path: '/confidentialite'
@@ -85,11 +157,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ConfidentialiteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/debarras-succession': {
+      id: '/debarras-succession'
+      path: '/debarras-succession'
+      fullPath: '/debarras-succession'
+      preLoaderRoute: typeof DebarrasSuccessionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/equipe': {
       id: '/equipe'
       path: '/equipe'
       fullPath: '/equipe'
       preLoaderRoute: typeof EquipeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/estimation-gratuite': {
+      id: '/estimation-gratuite'
+      path: '/estimation-gratuite'
+      fullPath: '/estimation-gratuite'
+      preLoaderRoute: typeof EstimationGratuiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rachat-antiquites': {
+      id: '/rachat-antiquites'
+      path: '/rachat-antiquites'
+      fullPath: '/rachat-antiquites'
+      preLoaderRoute: typeof RachatAntiquitesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -104,8 +197,12 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BrocanteVintageRoute: BrocanteVintageRoute,
   ConfidentialiteRoute: ConfidentialiteRoute,
+  DebarrasSuccessionRoute: DebarrasSuccessionRoute,
   EquipeRoute: EquipeRoute,
+  EstimationGratuiteRoute: EstimationGratuiteRoute,
+  RachatAntiquitesRoute: RachatAntiquitesRoute,
   ResetPasswordRoute: ResetPasswordRoute,
 }
 export const routeTree = rootRouteImport
