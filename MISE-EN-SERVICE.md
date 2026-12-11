@@ -15,3 +15,6 @@ La politique de confidentialité est une base à compléter avec votre identité
 
 ## Protection des envois
 Validation côté serveur, contrôle des signatures des fichiers, taille et quantité limitées, champ piège anti-robots, durée minimale de saisie et protection anti-double envoi. Il ne s’agit pas d’une protection complète contre une attaque automatisée : un défi anti-robot externe pourra renforcer la protection, avec sa configuration dédiée. Aucun quota ad hoc n’est ajouté.
+
+## Installation sur téléphone
+Après publication, ouvrez l’adresse publique : sur iPhone avec Safari, Partager puis « Sur l’écran d’accueil » ; sur Android avec Chrome, menu puis « Installer l’application » ou « Ajouter à l’écran d’accueil ». Une connexion Internet reste nécessaire.

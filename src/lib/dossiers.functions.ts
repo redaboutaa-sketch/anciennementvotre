@@ -8,7 +8,6 @@ export const submitRequest = createServerFn({method:'POST'}).inputValidator((val
  const payload = requestSchema.parse(JSON.parse(String(value.get('payload'))));
  const files = value.getAll('photos').filter((f): f is File => f instanceof File);
  validatePhotos(payload.kind,files);
- if(Date.now()-payload.started < 1500 || payload.started > Date.now()) throw new Error('Veuillez vérifier votre demande et réessayer.');
  return {payload,files};
 }).handler(async ({data}) => {
  setResponseHeader('Cache-Control','no-store');

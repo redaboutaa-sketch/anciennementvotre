@@ -35,3 +35,4 @@ use the editor.
 - Authorize team access through protected `user_roles` and RLS, never client state or editable profile metadata.
 - Use a unique submission key and deterministic photo paths for retry-safe submissions; status changes are recorded by a database trigger.
 - Keep contact and legal owner settings in deployment documentation until the business confirms them.
+- Installable home-screen app uses a manifest only; add no offline service worker unless requested, to keep previews and updates reliable.
