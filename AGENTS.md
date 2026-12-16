@@ -39,3 +39,4 @@ use the editor.
 - Keep object-family content and shared image references in `src/lib/catalogue.ts`, so home, service explorers and search use the same catalogue.
 - Keep the four existing service URLs and their request forms; the video-style landing content wraps the forms without changing submission rules.
 - Keep object search text and family filters in the `/objets-recherches` URL search params.
+- Keep the key-and-lock opening interaction in `src/components/key-choice.tsx`; it is presentation-only and must not change request submission rules.

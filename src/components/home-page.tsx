@@ -1,25 +1,12 @@
-import { useState } from 'react';
 import { Link } from '@tanstack/react-router';
-import { ArrowRight, Camera, CheckCircle2, Home, KeyRound, MapPin, MessageCircle, PackageOpen, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Camera, Home, KeyRound, MapPin, MessageCircle, ShieldCheck } from 'lucide-react';
 import { AreaSection, ContactCta, ObjectGrid, ProcessSection } from '@/components/antique-sections';
+import { KeyChoice } from '@/components/key-choice';
 import { objectFamilies } from '@/lib/catalogue';
 import { services, type Kind } from '@/lib/dossiers';
 import accueilObjets from '@/assets/accueil-objets.png.asset.json';
 import maisonSuccession from '@/assets/maison-succession.png.asset.json';
 import etalBrocante from '@/assets/etal-brocante.png.asset.json';
-
-const choices: { id: Kind; title: string; text: string; icon: typeof Camera }[] = [
-  { id: 'estimation', title: 'Un objet', text: 'Un meuble, un bijou, un tableau ou une pièce ancienne.', icon: Camera },
-  { id: 'rachat', title: 'Plusieurs objets', text: 'Un lot, une collection ou plusieurs pièces à proposer.', icon: PackageOpen },
-  { id: 'succession', title: 'Une maison à vider', text: 'Une succession, un déménagement ou un logement complet.', icon: Home },
-];
-
-function KeyChoice() {
-  const [selected, setSelected] = useState<Kind>('estimation');
-  const current = choices.find((choice) => choice.id === selected) ?? choices[0]!;
-  const image = selected === 'estimation' ? objectFamilies[1]!.image : selected === 'rachat' ? objectFamilies[2]!.image : maisonSuccession.url;
-  return <section className="av-section av-dark av-key-section"><div className="av-key-copy"><h2>Par où <em>commencer ?</em></h2><p>Prenez la clé qui correspond à ce que vous avez<br className="av-desktop" /> et glissez-la dans la serrure.</p><div className="av-key-line" aria-hidden="true"><KeyRound /><KeyRound /><KeyRound /></div><div className="av-key-options" role="group" aria-label="Choisissez votre situation">{choices.map((choice) => { const Icon = choice.icon; return <button type="button" key={choice.id} aria-pressed={selected === choice.id} onClick={() => setSelected(choice.id)}><Icon size={25} /><strong>{choice.title}</strong><span>{choice.text}</span></button>; })}</div></div><div className="av-key-preview"><div className="av-preview-top"><span>CONNAÎTRE SA VALEUR</span><KeyRound size={20} /></div><img src={image} alt="" width={402} height={250} loading="lazy" /><h3>{services[selected].label}</h3><p>{current.text} {services[selected].text}</p><div className="av-preview-points"><span><CheckCircle2 size={16} /> Gratuit</span><span><CheckCircle2 size={16} /> Sans engagement</span></div><div className="av-preview-actions"><Link to={services[selected].path} hash="demande" className="av-gold-button">Envoyer ma demande <ArrowRight size={15} /></Link><Link to={services[selected].path}>Découvrir <ArrowRight size={15} /></Link></div></div></section>;
-}
 
 const serviceCards: { kind: Kind; image: string; className: string }[] = [
   { kind: 'estimation', image: objectFamilies[1]!.image, className: 'dark' },
