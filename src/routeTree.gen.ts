@@ -12,9 +12,11 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BrocanteVintageRouteImport } from './routes/brocante-vintage'
 import { Route as ConfidentialiteRouteImport } from './routes/confidentialite'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DebarrasSuccessionRouteImport } from './routes/debarras-succession'
 import { Route as EquipeRouteImport } from './routes/equipe'
 import { Route as EstimationGratuiteRouteImport } from './routes/estimation-gratuite'
+import { Route as ObjetsRecherchesRouteImport } from './routes/objets-recherches'
 import { Route as RachatAntiquitesRouteImport } from './routes/rachat-antiquites'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 
@@ -33,6 +35,11 @@ const ConfidentialiteRoute = ConfidentialiteRouteImport.update({
   path: '/confidentialite',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DebarrasSuccessionRoute = DebarrasSuccessionRouteImport.update({
   id: '/debarras-succession',
   path: '/debarras-succession',
@@ -46,6 +53,11 @@ const EquipeRoute = EquipeRouteImport.update({
 const EstimationGratuiteRoute = EstimationGratuiteRouteImport.update({
   id: '/estimation-gratuite',
   path: '/estimation-gratuite',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ObjetsRecherchesRoute = ObjetsRecherchesRouteImport.update({
+  id: '/objets-recherches',
+  path: '/objets-recherches',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RachatAntiquitesRoute = RachatAntiquitesRouteImport.update({
@@ -63,9 +75,11 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/brocante-vintage': typeof BrocanteVintageRoute
   '/confidentialite': typeof ConfidentialiteRoute
+  '/contact': typeof ContactRoute
   '/debarras-succession': typeof DebarrasSuccessionRoute
   '/equipe': typeof EquipeRoute
   '/estimation-gratuite': typeof EstimationGratuiteRoute
+  '/objets-recherches': typeof ObjetsRecherchesRoute
   '/rachat-antiquites': typeof RachatAntiquitesRoute
   '/reset-password': typeof ResetPasswordRoute
 }
@@ -73,9 +87,11 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/brocante-vintage': typeof BrocanteVintageRoute
   '/confidentialite': typeof ConfidentialiteRoute
+  '/contact': typeof ContactRoute
   '/debarras-succession': typeof DebarrasSuccessionRoute
   '/equipe': typeof EquipeRoute
   '/estimation-gratuite': typeof EstimationGratuiteRoute
+  '/objets-recherches': typeof ObjetsRecherchesRoute
   '/rachat-antiquites': typeof RachatAntiquitesRoute
   '/reset-password': typeof ResetPasswordRoute
 }
@@ -84,9 +100,11 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/brocante-vintage': typeof BrocanteVintageRoute
   '/confidentialite': typeof ConfidentialiteRoute
+  '/contact': typeof ContactRoute
   '/debarras-succession': typeof DebarrasSuccessionRoute
   '/equipe': typeof EquipeRoute
   '/estimation-gratuite': typeof EstimationGratuiteRoute
+  '/objets-recherches': typeof ObjetsRecherchesRoute
   '/rachat-antiquites': typeof RachatAntiquitesRoute
   '/reset-password': typeof ResetPasswordRoute
 }
@@ -96,9 +114,11 @@ export interface FileRouteTypes {
     | '/'
     | '/brocante-vintage'
     | '/confidentialite'
+    | '/contact'
     | '/debarras-succession'
     | '/equipe'
     | '/estimation-gratuite'
+    | '/objets-recherches'
     | '/rachat-antiquites'
     | '/reset-password'
   fileRoutesByTo: FileRoutesByTo
@@ -106,9 +126,11 @@ export interface FileRouteTypes {
     | '/'
     | '/brocante-vintage'
     | '/confidentialite'
+    | '/contact'
     | '/debarras-succession'
     | '/equipe'
     | '/estimation-gratuite'
+    | '/objets-recherches'
     | '/rachat-antiquites'
     | '/reset-password'
   id:
@@ -116,9 +138,11 @@ export interface FileRouteTypes {
     | '/'
     | '/brocante-vintage'
     | '/confidentialite'
+    | '/contact'
     | '/debarras-succession'
     | '/equipe'
     | '/estimation-gratuite'
+    | '/objets-recherches'
     | '/rachat-antiquites'
     | '/reset-password'
   fileRoutesById: FileRoutesById
@@ -127,9 +151,11 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BrocanteVintageRoute: typeof BrocanteVintageRoute
   ConfidentialiteRoute: typeof ConfidentialiteRoute
+  ContactRoute: typeof ContactRoute
   DebarrasSuccessionRoute: typeof DebarrasSuccessionRoute
   EquipeRoute: typeof EquipeRoute
   EstimationGratuiteRoute: typeof EstimationGratuiteRoute
+  ObjetsRecherchesRoute: typeof ObjetsRecherchesRoute
   RachatAntiquitesRoute: typeof RachatAntiquitesRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
 }
@@ -157,6 +183,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ConfidentialiteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/debarras-succession': {
       id: '/debarras-succession'
       path: '/debarras-succession'
@@ -176,6 +209,13 @@ declare module '@tanstack/react-router' {
       path: '/estimation-gratuite'
       fullPath: '/estimation-gratuite'
       preLoaderRoute: typeof EstimationGratuiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/objets-recherches': {
+      id: '/objets-recherches'
+      path: '/objets-recherches'
+      fullPath: '/objets-recherches'
+      preLoaderRoute: typeof ObjetsRecherchesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/rachat-antiquites': {
@@ -199,9 +239,11 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BrocanteVintageRoute: BrocanteVintageRoute,
   ConfidentialiteRoute: ConfidentialiteRoute,
+  ContactRoute: ContactRoute,
   DebarrasSuccessionRoute: DebarrasSuccessionRoute,
   EquipeRoute: EquipeRoute,
   EstimationGratuiteRoute: EstimationGratuiteRoute,
+  ObjetsRecherchesRoute: ObjetsRecherchesRoute,
   RachatAntiquitesRoute: RachatAntiquitesRoute,
   ResetPasswordRoute: ResetPasswordRoute,
 }

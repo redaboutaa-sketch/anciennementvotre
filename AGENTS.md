@@ -36,3 +36,6 @@ use the editor.
 - Use a unique submission key and deterministic photo paths for retry-safe submissions; status changes are recorded by a database trigger.
 - Keep contact and legal owner settings in deployment documentation until the business confirms them.
 - Installable home-screen app uses a manifest only; add no offline service worker unless requested, to keep previews and updates reliable.
+- Keep object-family content and shared image references in `src/lib/catalogue.ts`, so home, service explorers and search use the same catalogue.
+- Keep the four existing service URLs and their request forms; the video-style landing content wraps the forms without changing submission rules.
+- Keep object search text and family filters in the `/objets-recherches` URL search params.
