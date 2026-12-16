@@ -1,13 +1,14 @@
 import { Link } from '@tanstack/react-router';
 import { ArrowRight, Camera, CheckCircle2, Home, Mail, MapPin, MessageCircle, Phone, Search } from 'lucide-react';
-import { objectFamilies, processSteps } from '@/lib/catalogue';
+import { AreaMap, CityChips, useCityChoice } from '@/components/area-map';
+import { exampleObjects, objectFamilies, processSteps } from '@/lib/catalogue';
 import { serviceKinds, services, type Kind } from '@/lib/dossiers';
 import maison from '@/assets/maison-succession.png.asset.json';
 import telephonePhotos from '@/assets/telephone-photos.png.asset.json';
 
 export function ObjectGrid({ limit }: { limit?: number }) {
   const families = typeof limit === 'number' ? objectFamilies.slice(0, limit) : objectFamilies;
-  return <div className="av-object-grid">{families.map((family) => <Link key={family.id} to="/objets-recherches" search={{ q: '', famille: family.id }} className="av-object-card"><img src={family.image} alt={family.name} width={402} height={402} loading="lazy" /><div><h3>{family.name}</h3><p>{family.short}</p><span aria-hidden="true">↗</span></div></Link>)}</div>;
+  return <div className="av-object-grid">{families.map((family) => <Link key={family.id} to="/objets-recherches" search={{ q: '', famille: family.id }} className="av-object-card"><img src={family.image} alt={family.name} width={402} height={402} loading="lazy" /><div><h3>{family.name}</h3><p>{family.short}</p><small>{family.chips.join(' · ')}</small><span aria-hidden="true">↗</span></div></Link>)}</div>;
 }
 
 export function ProcessSection({ title = 'Comment ça se passe' }: { title?: string }) {
@@ -15,7 +16,21 @@ export function ProcessSection({ title = 'Comment ça se passe' }: { title?: str
 }
 
 export function AreaSection() {
-  return <section className="av-section av-dark av-area"><div className="av-area-copy"><h2>À domicile à Lille<br />et autour de Loos</h2><p>Nous sommes à Loos, aux portes de Lille. Selon l’endroit, la nature et le volume des objets, voici comment nous procédons.</p><div className="av-area-points"><div><Home size={18} /><span><strong>Métropole lilloise</strong>Déplacement à domicile pour les objets sur place.</span></div><div><MapPin size={18} /><span><strong>Nord et Pas-de-Calais</strong>Étude au cas par cas, pour un lot ou une succession.</span></div><div><MessageCircle size={18} /><span><strong>Où que vous soyez</strong>Un premier avis sur photos, par WhatsApp.</span></div></div><p className="av-area-label">Communes les plus fréquentes</p><div className="av-city-list">{['Loos', 'Lille', 'Haubourdin', 'Lambersart', 'La Madeleine', 'Marcq-en-Barœul', 'Wattignies', 'Seclin', 'Roubaix', 'Tourcoing'].map((city) => <span key={city}>{city}</span>)}</div><Link to="/contact" className="av-gold-button">Nous contacter <ArrowRight size={16} /></Link></div><div className="av-map"><iframe title="Carte de Loos et de la métropole lilloise" src="https://www.openstreetmap.org/export/embed.html?bbox=2.9200%2C50.5400%2C3.1600%2C50.6900&amp;layer=mapnik&amp;marker=50.6098%2C3.0144" loading="lazy" /><span className="av-map-pin"><MapPin size={20} /> Loos</span></div></section>;
+  const [city, setCity] = useCityChoice();
+  return <section className="av-section av-dark av-area"><div className="av-area-copy"><h2>À domicile à Lille<br />et autour de Loos</h2><p>Nous sommes à Loos, aux portes de Lille. Selon l’endroit, la nature et le volume des objets, voici comment nous procédons.</p><div className="av-area-points"><div><Home size={18} /><span><strong>Métropole lilloise</strong>Déplacement à domicile pour voir les objets sur place.</span></div><div><MapPin size={18} /><span><strong>Nord et Pas-de-Calais</strong>Étudié au cas par cas, pour un lot ou une succession.</span></div><div><MessageCircle size={18} /><span><strong>Où que vous soyez</strong>Un premier avis sur photos, par WhatsApp.</span></div></div><p className="av-area-label">Communes les plus fréquentes</p><CityChips active={city} onSelect={setCity} /><Link to="/contact" className="av-gold-button">Nous contacter <ArrowRight size={16} /></Link></div><AreaMap active={city} onSelect={setCity} /></section>;
+}
+
+export function ExampleMarquee() {
+  return <div className="av-marquee av-example-marquee" aria-label="Exemples d’objets que nous rachetons"><div>{[0, 1].map((copy) => <ul key={copy} aria-hidden={copy === 1}>{exampleObjects.map((name) => <li key={name}>{name}</li>)}</ul>)}</div></div>;
+}
+
+export function PhotoCards() {
+  const cards = [
+    { title: '1. L’objet en entier', text: 'Sur un fond neutre et à la lumière du jour.', image: objectFamilies[3]!.image, focus: '50% 50%', scale: 1 },
+    { title: '2. Les marques, de près', text: 'Signatures, poinçons et étiquettes nous renseignent beaucoup.', image: objectFamilies[2]!.image, focus: '48% 30%', scale: 2.4 },
+    { title: '3. Les éventuels défauts', text: 'Éclats, fêles, manques ou usure : sans chercher à les cacher.', image: objectFamilies[3]!.image, focus: '50% 86%', scale: 2.6 },
+  ];
+  return <section className="av-photo-cards"><h2>Quelles photos envoyer ?</h2><p>Pour un premier avis utile, trois vues suffisent le plus souvent.</p><div>{cards.map((card) => <article key={card.title}><span><img src={card.image} alt="" width={402} height={402} loading="lazy" style={{ transform: `scale(${card.scale})`, transformOrigin: card.focus }} /></span><h3>{card.title}</h3><p>{card.text}</p></article>)}</div></section>;
 }
 
 export function ContactCta() {

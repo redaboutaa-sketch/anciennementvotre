@@ -27,7 +27,9 @@ describe('La clé et le coffret', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Le vendre' }));
     expect(screen.getByRole('heading', { name: 'Rachat d’antiquités' })).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Revenir' }));
+    expect(screen.getByRole('link', { name: 'Envoyer ce message' })).toHaveAttribute('href', expect.stringContaining('https://wa.me/33762142467?text='));
+
+    fireEvent.click(screen.getByRole('button', { name: 'Refermer' }));
     expect(screen.getByText(/Le coffret s’ouvre avec/)).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Rachat d’antiquités' })).not.toBeInTheDocument();
   });
